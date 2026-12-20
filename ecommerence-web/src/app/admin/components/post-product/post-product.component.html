@@ -1,0 +1,61 @@
+<div class="product-form-container">
+  <h2>Add Product</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="addProduct()">
+    
+    <!-- File Upload Section -->
+    <div class="file-upload-container">
+      <label class="file-upload-label">
+        <span>Select a File</span>
+        <input type="file" id="fileInput" (change)="onFileSelected($event)" hidden>
+        <i class="fa fa-paperclip"></i>
+      </label>
+
+      <div *ngIf="selectedFile" class="image-preview">
+        <div class="circle-image">
+          <img [src]="imagePreview" alt="Selected Image" class="preview-image">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="categoryId" class="form-label">Select a Category</label>
+      <select formControlName="categoryId" id="categoryId" name="categoryId" class="form-control">
+        <option value="" disabled selected>Select a Category</option>
+        <option *ngFor="let category of listOfCategories" [value]="category.id">
+          {{ category.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+    <input type="text" id="name" placeholder="Name" formControlName="name" class="form-control" />
+    <div *ngIf="productForm.get('name')?.hasError('required')" class="error-message">
+      This Input Is Required!
+    </div>
+  </div>
+
+  <!-- Price Input Field -->
+  <div class="form-group">
+    <input type="number" id="price" placeholder="Price" formControlName="price" class="form-control" />
+    <div *ngIf="productForm.get('price')?.hasError('required')" class="error-message">
+      This Input Is Required!
+    </div>
+  </div>
+
+  <!-- Description Textarea Field -->
+  <div class="form-group">
+    <textarea id="description" placeholder="Description" formControlName="description" class="form-control" rows="4"></textarea>
+    <div *ngIf="productForm.get('description')?.hasError('required')" class="error-message">
+      This Input Is Required!
+    </div>
+  </div>
+
+    <button type="submit" class="submit-btn">Add Product</button>
+  </form>
+</div>
+
+<div class="custom-snackbar" *ngIf="showSnackBar" [class.error]="isError">
+  <span>{{ snackBarMessage }}</span>
+  <button type="button" class="close-btn" (click)="showSnackBar = false">&times;</button>
+</div>

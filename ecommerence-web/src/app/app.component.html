@@ -1,0 +1,110 @@
+<!-- Toolbar -->
+ <div *ngIf="!isAdminLoggedIn && !isCustomerLoggedIn">
+<div class="toolbar" role="banner">
+  <div class="navbar-container">
+    <nav class="navbar">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <span class="logo-text">TechNova</span>
+      </div>
+
+      <div class="navbar-title">
+        <div routerLink="/order">Track Orders</div>
+        <div routerLink="/login">Login</div>
+        <div routerLink="/signup">Sign Up</div>
+      </div>
+
+      <div class="navbar-actions">
+        <i class="fa-solid fa-magnifying-glass action-icon"></i>
+        <i class="fa-regular fa-heart action-icon"></i>
+      
+      <!-- Cart Icon with Badge -->
+      <div class="cart-wrapper">
+        <i class="fa-solid fa-cart-shopping action-icon"></i>
+        <span class="badge">2</span>
+      </div>
+      </div>
+
+    </nav>
+  </div>
+</div>
+ </div>
+
+  <div *ngIf="isAdminLoggedIn">
+<div class="toolbar" role="banner">
+  <div class="navbar-container">
+    <nav class="navbar">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <span class="logo-text" routerLink="/admin/dashboard">TechNova</span>
+      </div>
+
+      <div class="navbar-title">
+        <div routerLink="/admin/dashboard">Dashboard</div>
+        <div routerLink="/admin/analytics">Analytics</div>
+        <div routerLink="/admin/category">Category</div>
+        <div routerLink="/admin/product">Product</div>
+        <div routerLink="/admin/orders">Orders</div>
+        <div routerLink="/admin/post-coupon">Post Coupon</div>
+        <div routerLink="/admin/coupons">Coupons</div>
+        <div (click)="logout()">Logout</div>
+      </div>
+
+      <div class="navbar-actions">
+        <i class="fa-solid fa-magnifying-glass action-icon"></i>
+        <i class="fa-regular fa-heart action-icon"></i>
+      
+      <!-- Cart Icon with Badge -->
+      <div class="cart-wrapper">
+        <i class="fa-solid fa-cart-shopping action-icon"></i>
+        <span class="badge">2</span>
+      </div>
+      </div>
+
+    </nav>
+  </div>
+</div>
+ </div>
+
+  <div *ngIf="isCustomerLoggedIn">
+<div class="toolbar" role="banner">
+  <div class="navbar-container">
+    <nav class="navbar">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <span class="logo-text">TechNova</span>
+      </div>
+
+      <div class="navbar-title">
+        <div routerLink="/customer/dashboard">Dashboard</div>
+        <div routerLink="/customer/cart">Cart</div>
+        <div routerLink="/customer/my-orders">Orders</div>
+        <div routerLink="/customer/wishlist">Wishlist</div>
+        <div>Profile</div>
+        <div (click)="logout()">Logout</div>
+      </div>
+
+      <div class="navbar-actions">
+        <i class="fa-solid fa-magnifying-glass action-icon"></i>
+        <i class="fa-regular fa-heart action-icon"></i>
+      
+      <!-- Cart Icon with Badge -->
+      <div class="cart-wrapper">
+        <i class="fa-solid fa-cart-shopping action-icon"></i>
+        <span class="badge">2</span>
+      </div>
+      </div>
+
+    </nav>
+  </div>
+</div>
+ </div>
+
+
+<router-outlet></router-outlet>

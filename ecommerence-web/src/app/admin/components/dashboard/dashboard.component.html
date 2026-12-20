@@ -1,0 +1,50 @@
+<form [formGroup]="searchProductForm" (ngSubmit)="submitForm()" class="search-form">
+  <div class="search-container">
+    <input type="text" class="search-input" placeholder="Enter keyword to search" formControlName="title"/>
+    <button type="submit" class="search-btn" aria-label="Search">
+      <i class="fa-solid fa-search"></i>
+    </button>
+  </div>
+</form>
+
+<div class="featuredContainer" *ngIf="products.length > 0">
+  <div class="featured-card" *ngFor="let product of products">
+
+    <div class="featured-image-wrapper">
+      <img [src]="product.processedImg"
+           class="featured-img"
+           [alt]="product.name" />
+    </div>
+
+    <div class="featured-des">
+      <p class="product-name">{{product.name}}</p>
+      <p class="product-description">{{product.description}}</p>
+      <div class="info-row">
+        <p>Category:</p>
+        <p>{{product.categoryName}}</p>
+      </div>
+    </div>
+
+    <div class="featured-price">
+      <h3>{{product.price }}</h3>
+
+     <div class="btn-container">
+        <button class="faq-btn" type="button" aria-label="Add to cart" [routerLink]="'/admin/faq/' + product.id">
+        FAQ
+      </button>
+       <button class="update-btn" type="button" aria-label="Add to cart" [routerLink]="'/admin/product/' + product.id">
+        Update
+      </button>
+       <button class="delete-btn" type="button" aria-label="Add to cart" (click)="deleteProduct(product.id)">
+        Delete
+      </button>
+     </div>
+    </div>
+
+  </div>
+</div>
+
+<div *ngIf="products.length === 0" class="no-products-container">
+  <i class="fa-solid fa-triangle-exclamation"></i>
+  <p>(Products not found)</p>
+</div>

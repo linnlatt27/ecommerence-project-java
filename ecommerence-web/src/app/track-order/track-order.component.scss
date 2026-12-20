@@ -1,0 +1,306 @@
+.search-form {
+  display: flex;
+  margin: 20px;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 350px;
+  max-width: 100%;
+  transition: all 0.2s ease-in-out;
+
+  /* Highlights the container blue when you click into the input */
+  &:focus-within {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+  }
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #495057;
+  background: transparent;
+
+  &::placeholder {
+    color: #adb5bd;
+  }
+}
+
+.search-btn {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 10px 16px;
+  cursor: pointer;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #007bff;
+  }
+
+  i {
+    font-size: 14px;
+  }
+}
+
+:root {
+  --bg-page: #d5ddf3;
+  --card-bg: #ffffff;
+  --text-primary: #1e2438;
+  --text-secondary: #5a6275;
+  --text-muted: #6c7589;
+  --accent-green-light: #e2f5e6;
+  --accent-green: #43c65e;
+  --accent-orange: #f59e0b;
+  --divider-color: #d3d9e6;
+  --payment-box-bg: #ebeef5;
+  --visa-blue: #1434cb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background-color: var(--bg-page);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.receipt-Container{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.receipt-card {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  padding: 36px 28px 28px;
+  box-shadow: 0 12px 32px rgba(24, 39, 75, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header Section */
+.receipt-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.status-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--accent-green-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.status-badge svg {
+  width: 40px;
+  height: 40px;
+}
+
+.receipt-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.receipt-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Info Rows */
+.info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14.5px;
+}
+
+.info-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.info-value {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.info-value.points {
+  color: var(--accent-orange);
+  font-weight: 700;
+}
+
+.info-value.amount {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Ticket Cutout Divider */
+.ticket-divider {
+  position: relative;
+  margin: 26px -28px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticket-divider::before,
+.ticket-divider::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bg-page);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ticket-divider::before {
+  left: -12px;
+  box-shadow: inset -2px 0 4px rgba(24, 39, 75, 0.04);
+}
+
+.ticket-divider::after {
+  right: -12px;
+  box-shadow: inset 2px 0 4px rgba(24, 39, 75, 0.04);
+}
+
+.dashed-line {
+  width: calc(100% - 56px);
+  height: 2px;
+  background-image: linear-gradient(
+    to right,
+    var(--divider-color) 45%,
+    transparent 45%
+  );
+  background-size: 18px 2px;
+  background-repeat: repeat-x;
+}
+
+/* Payment Method Box */
+.payment-box {
+  margin-top: 24px;
+  background-color: var(--payment-box-bg);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.payment-box-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.payment-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.visa-badge {
+  background-color: var(--visa-blue);
+  color: #000;
+  font-size: 11px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.expiry-text {
+  margin-left: 4px;
+  color: var(--text-secondary);
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin: 20px auto;
+  padding: 12px 24px;
+
+  background-color: #4949a1;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.download-btn:hover {
+  background-color: #4949a1;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  transform: translateY(-2px);
+}
+
+.download-btn:active {
+  transform: scale(0.97);
+}
+
+.download-btn i {
+  font-size: 15px;
+}

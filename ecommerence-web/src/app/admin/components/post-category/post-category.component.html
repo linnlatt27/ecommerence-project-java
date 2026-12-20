@@ -1,0 +1,36 @@
+<div class="card-container">
+  <div class="card-title">Category</div>
+  
+  <div class="card-content">
+    <form [formGroup]="categoryForm" (ngSubmit)="addCategory()">
+
+      <!-- Name Field -->
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="name" id="name" formControlName="name" placeholder="name" required>
+        <div class="error-message" *ngIf="categoryForm.get('name')?.hasError('required')">
+          This input is required
+        </div>
+      </div>
+
+      <!--Description-->
+      <div class="form-group">
+        <label for="description">description</label>
+        <input type="text" id="description" formControlName="description" placeholder="description" required>
+        <div class="error-message" *ngIf="categoryForm.get('description')?.hasError('required')">
+          This input is required
+        </div>
+      </div>
+
+     
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn">Add Category</button>
+
+    </form>
+  </div>
+</div>
+
+<div class="custom-snackbar" *ngIf="showSnackBar" [class.error]="isError">
+  <span>{{ snackBarMessage }}</span>
+  <button type="button" class="close-btn" (click)="showSnackBar = false">&times;</button>
+</div>

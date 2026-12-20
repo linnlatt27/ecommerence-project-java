@@ -1,0 +1,73 @@
+<div class="container" *ngIf="cartItems.length > 0">
+  <div class="cart-container" *ngFor="let item of cartItems">
+    <img [src]="item.processedImg" />
+
+    <div class="cart-details">
+      <p>{{ item.productName }}</p>
+      <p class="price">{{ item.price | currency }}</p>
+
+      <div class="quantity-controls">
+        <button class="qty-btn" [disabled]="item.quantity === 1" (click)="decreaseQuantity(item.productId)">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+        <span>{{ item.quantity }}</span>
+        <button class="qty-btn" (click)="increaseQuantity(item.productId)">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+      <i class="fa-solid fa-trash-can" (click)="removeFromCart(item.productId)"></i>
+    </div>
+    </div>
+
+  <div class="summary-card">
+  <div class="summary-row">
+    <span class="label">Subtotal</span>
+    <span class="value">{{order.totalAmount | currency}}</span>
+  </div>
+
+  <div class="summary-row">
+    <span class="label">Shipping</span>
+    <span class="value">$100</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="summary-row total-row">
+    <span class="label">Total</span>
+    <span class="value">{{order.amount | currency}}</span>
+  </div>
+
+  <div class="summary-row total-row" *ngIf="order.couponName != null">
+    <span class="label">Coupn Applied</span>
+    <span class="value">{{order.couponName}}</span>
+  </div>
+
+  <button class="checkout-btn" (click)="placeOrder()">Proceed To Checkout<i class="fa-solid fa-arrow-right"></i></button>
+</div>
+
+<div *ngIf="order.couponName == null" class="coupon-card">
+    <form [formGroup]="couponForm" (ngSubmit)="applyCoupon()">
+       <div class="form-group">
+          <label for="code">Coupon Code</label>
+          <input type="text" id="code" formControlName="code" placeholder="Enter code" required>
+          <div class="error-message" *ngIf="couponForm.get('code')?.hasError('required') && couponForm.get('code')?.touched">
+            This input is required
+          </div>
+       </div>
+       <button type="submit" class="submit-btn">Apply Coupon</button>
+    </form>
+  </div>
+</div>
+
+<div class="custom-snackbar" *ngIf="showSnackBar" [class.error]="isError">
+  <span>{{ snackBarMessage }}</span>
+  <button type="button" class="close-btn" (click)="showSnackBar = false">&times;</button>
+</div>
+
+
+<div *ngIf="cartItems.length === 0" class="no-products-container">
+  <i class="fa-solid fa-triangle-exclamation"></i>
+  <p>(Carts not found)</p>
+</div>
+
+

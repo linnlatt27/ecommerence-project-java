@@ -1,0 +1,76 @@
+<div class="page-wrapper">
+  <main class="product-grid" *ngIf="product">
+    <!-- Left Column: Product Showcase -->
+    <div class="product-showcase">
+      <div class="gallery-stage">
+        <div class="headphone-viewport" id="headphoneViewport">
+          <img
+            [src]="product.processedImg"
+            alt="{{ product.name }} Image"
+            class="preview-image"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Product Details, Reviews & FAQs -->
+    <section class="product-details" aria-label="Product information">
+      <div class="title-row">
+        <h1 class="product-title">{{ product.name }}</h1>
+      </div>
+
+      <div class="price-block" [attr.aria-label]="'Price $' + product.price + '.00'">
+        <span class="price-whole">${{ product.price }}</span
+        ><span class="price-cents">.00</span>
+      </div>
+
+      <ul class="features-list" *ngIf="product.description">
+        <li class="feature-item">
+          <div class="feature-text">
+            <p>{{ product.description }}</p>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Customer Reviews -->
+      <div class="info-section" *ngIf="reviews?.length > 0">
+        <h2>Customer reviews</h2>
+        <div class="card-list">
+          <div class="review-card" *ngFor="let review of reviews">
+            <div class="review-image" *ngIf="review.processedImg">
+              <img
+                [src]="review.processedImg"
+                [alt]="review.description + ' Image'"
+                class="small-image"
+              />
+            </div>
+            <div class="review-details">
+              <h3>{{ review.description }}</h3>
+              <div class="details-row">
+                <span class="rating">Rating: {{ review.rating }}</span>
+                <span class="separator">•</span>
+                <span class="username">Username: {{ review.username }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frequently Asked Questions -->
+      <div class="info-section" *ngIf="FAQS?.length > 0">
+        <h2>Frequently Asked Questions</h2>
+        <div class="card-list">
+          <div class="faq-card" *ngFor="let faq of FAQS">
+            <p class="faq-label">Questions:</p>
+            <p class="question-text">{{ faq.question }}</p>
+            <p class="faq-label answer-label">Answers:</p>
+            <p class="answer-text">{{ faq.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Non-intrusive Status Toast -->
+<div class="toast-notification" id="toast" role="status" aria-live="polite"></div>

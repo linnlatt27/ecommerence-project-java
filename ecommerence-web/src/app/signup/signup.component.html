@@ -1,0 +1,63 @@
+<div class="card-container">
+  <div class="card-title">Sign Up</div>
+  
+  <div class="card-content">
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+      <!-- Name Field -->
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" formControlName="name" placeholder="Name" required>
+        <div class="error-message" *ngIf="signupForm.get('name')?.invalid && signupForm.get('name')?.touched">
+          Please enter a valid name.
+        </div>
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" formControlName="email" placeholder="Email" required>
+        <div class="error-message" *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+          Please enter a valid email.
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <input [type]="hidePassword ? 'password' : 'text'" id="password" formControlName="password" placeholder="Password" required>
+          <button type="button" class="visibility-btn" (click)="togglePasswordVisibility()">
+            <i class="fa-solid" [ngClass]="hidePassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </button>
+        </div>
+        <div class="error-message" *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+          Please enter a valid password.
+        </div>
+      </div>
+
+      <!-- Confirm Password Field -->
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-wrapper">
+          <input [type]="hideConfirmPassword ? 'password' : 'text'" id="confirmPassword" formControlName="confirmPassword" placeholder="Confirm Password" required>
+          <button type="button" class="visibility-btn" (click)="toggleConfirmPasswordVisibility()">
+            <i class="fa-solid" [ngClass]="hideConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </button>
+        </div>
+        <div class="error-message" *ngIf="signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched">
+          Please enter a valid confirm Password.
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn" [disabled]="signupForm.invalid">Sign Up</button>
+
+    </form>
+  </div>
+</div>
+
+<div class="custom-snackbar" *ngIf="showSnackBar" [class.error]="isError">
+  <span>{{ snackBarMessage }}</span>
+  <button type="button" class="close-btn" (click)="showSnackBar = false">&times;</button>
+</div>

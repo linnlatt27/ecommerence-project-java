@@ -1,0 +1,42 @@
+<div class="container">
+  <table>
+    <tr>
+      <th>TrackingId</th>
+      <th>UserName</th>
+      <th>Amount</th>
+      <th>Description</th>
+      <th>Address</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Payment</th>
+      <th>Action</th>
+    </tr>
+    <tr *ngFor="let order of orders">
+      <td>{{ order.trackingId }}</td>
+      <td>{{ order.userName }}</td>
+      <td>{{ order.amount }}</td>
+      <td>{{ order.orderDescription }}</td>
+      <td>{{ order.address }}</td>
+      <td>{{ order.date | date: "dd/MM/yyy" }}</td>
+      <td>{{ order.orderStatus }}</td>
+      <td>
+        <span class="payment-badge"
+          [class.stripe]="order.payment === 'STRIPE'"
+          [class.cod]="order.payment === 'CASH_ON_DELIVERY' || !order.payment">
+          {{ order.payment === 'STRIPE' ? '💳 Card (Stripe)' : '💵 Cash on Delivery' }}
+        </span>
+      </td>
+      <td class="custom-select">
+        <select
+          class="action-select"
+          [value]="order.orderStatus"
+          (change)="changeOrderStatus(order.id, $any($event.target).value)"
+        >
+          <option value="Placed" disabled>Action</option>
+          <option value="Shipped">Shipped</option>
+          <option value="Delivered">Delivered</option>
+        </select>
+      </td>
+    </tr>
+  </table>
+</div>

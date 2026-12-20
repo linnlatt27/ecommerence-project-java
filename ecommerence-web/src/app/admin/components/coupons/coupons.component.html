@@ -1,0 +1,18 @@
+<div class="container">
+<table>
+  <tr>
+    <th>CouponId</th>
+    <th>Name</th>
+    <th>Discount</th>
+    <th>Code</th>
+    <th>Expiration Date</th>
+  </tr>
+  <tr *ngFor="let coupon of coupons">
+    <td>{{coupon.id}}</td>
+    <td>{{coupon.name}}</td>
+    <td>{{coupon.discount}}%</td>
+    <td>{{coupon.code}}</td>
+    <td>{{coupon.expirationDate | date:'dd/MM/yyy'}}</td>
+  </tr>
+</table>
+</div>

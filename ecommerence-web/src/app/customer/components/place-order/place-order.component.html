@@ -1,0 +1,89 @@
+<div class="card-container">
+  <div class="card-title">Place Order</div>
+  
+  <div class="card-content">
+    <form [formGroup]="orderForm">
+
+      <!-- Address Field -->
+      <div class="form-group">
+        <label for="address">Address</label>
+        <input type="text" id="address" formControlName="address" placeholder="Address" required>
+        <div class="error-message" *ngIf="orderForm.get('address')?.invalid && orderForm.get('address')?.touched">
+          Please enter an address.
+        </div>
+      </div>
+
+      <!-- Description Field -->
+      <div class="form-group">
+        <label for="orderDescription">Description</label>
+        <input type="text" id="orderDescription" formControlName="orderDescription" placeholder="Description (optional)">
+      </div>
+
+      <!-- Payment Method Selection -->
+      <div class="form-group">
+        <label class="section-label">Payment Method</label>
+        <div class="payment-options">
+          <!-- Cash on Delivery -->
+          <label class="payment-option" [class.selected]="selectedPaymentMethod === 'CASH_ON_DELIVERY'">
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="CASH_ON_DELIVERY"
+              [checked]="selectedPaymentMethod === 'CASH_ON_DELIVERY'"
+              (change)="onPaymentMethodChange('CASH_ON_DELIVERY')"
+            >
+            <span class="payment-icon">💵</span>
+            <span>Cash on Delivery</span>
+          </label>
+
+          <!-- Stripe -->
+          <label class="payment-option" [class.selected]="selectedPaymentMethod === 'STRIPE'">
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="STRIPE"
+              [checked]="selectedPaymentMethod === 'STRIPE'"
+              (change)="onPaymentMethodChange('STRIPE')"
+            >
+            <span class="payment-icon">💳</span>
+            <span>Pay with Card (Stripe)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Stripe Card Element (shown only when Stripe is selected) -->
+      <div class="form-group stripe-card-section" *ngIf="selectedPaymentMethod === 'STRIPE'">
+        <label>Card Details</label>
+        <div id="card-element" class="stripe-card-input">
+          <!-- Stripe injects its card element here -->
+        </div>
+        <div id="card-errors" class="error-message" role="alert"></div>
+        <div class="stripe-info">
+          🔒 Your card info is securely handled by Stripe. <br>
+          <span class="test-hint"></span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="orderForm.invalid || isStripeLoading"
+        (click)="placeOrder()">
+        <span *ngIf="!isStripeLoading">
+          {{ selectedPaymentMethod === 'STRIPE' ? '💳 Pay & Place Order' : '📦 Place Order (COD)' }}
+        </span>
+        <span *ngIf="isStripeLoading" class="spinner">Processing payment...</span>
+      </button>
+
+      <button type="button" class="close-btn" routerLink="/customer/cart">Close</button>
+
+    </form>
+  </div>
+</div>
+
+<!-- Snackbar -->
+<div class="custom-snackbar" *ngIf="showSnackBar" [class.error]="isError">
+  <span>{{ snackBarMessage }}</span>
+  <button type="button" class="snack-close-btn" (click)="showSnackBar = false">&times;</button>
+</div>

@@ -1,0 +1,52 @@
+<div class="card-container">
+  <div class="card-title">Add Coupon</div>
+  
+  <div class="card-content">
+    <form [formGroup]="couponForm" (ngSubmit)="addCoupon()">
+
+      <!-- Name Field -->
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="name" id="name" formControlName="name" placeholder="name" required>
+        <div class="error-message" *ngIf="couponForm.get('name')?.hasError('required')">
+          This input is required
+        </div>
+      </div>
+
+      <!--Code-->
+      <div class="form-group">
+        <label for="name">Code</label>
+        <input type="code" id="code" formControlName="code" placeholder="code" required>
+        <div class="error-message" *ngIf="couponForm.get('code')?.hasError('required')">
+          This input is required
+        </div>
+      </div>
+
+      <!--Discount-->
+      <div class="form-group">
+        <label for="name">Discount</label>
+        <input type="discount" id="discount" formControlName="discount" placeholder="discount" required>
+        <div class="error-message" *ngIf="couponForm.get('discount')?.hasError('required')">
+          This input is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="name">Expiration Date</label>
+        <input type="date" id="expirationDate" formControlName="expirationDate" required>
+        <div class="error-message" *ngIf="couponForm.get('expirationDate')?.hasError('required')">
+          This input is required
+        </div>
+      </div>
+     
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn">Add Coupon</button>
+
+    </form>
+  </div>
+</div>
+
+<div class="custom-snackbar" *ngIf="showSnackBar" [class.error]="isError">
+  <span>{{ snackBarMessage }}</span>
+  <button type="button" class="close-btn" (click)="showSnackBar = false">&times;</button>
+</div>

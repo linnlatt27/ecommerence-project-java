@@ -1,0 +1,28 @@
+<div class="featuredContainer" *ngIf="products.length > 0">
+  <div class="featured-card" *ngFor="let product of products">
+    <div class="featured-image-wrapper">
+      <img [src]="product.processedImg"
+           class="featured-img"
+           [alt]="product.name" />
+    </div>
+
+    <div class="featured-des">
+      <p class="product-name" routerLink="/customer/product/{{product.id}}">{{product.name}}</p>
+      <p class="product-description">{{product.productDescription}}</p>
+      <div class="info-row">
+        <p>Category:</p>
+        <p>{{product.productName}}</p>
+      </div>
+    </div>
+
+    <div class="featured-price">
+      <h3>{{product.price }}</h3>
+    </div>
+
+  </div>
+</div>
+
+<div *ngIf="products.length === 0" class="no-products-container">
+  <i class="fa-solid fa-triangle-exclamation"></i>
+  <p>(Wishlist not found)</p>
+</div>

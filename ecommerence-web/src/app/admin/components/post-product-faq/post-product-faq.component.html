@@ -1,0 +1,36 @@
+<div class="card-container">
+  <div class="card-title">POST FAQ</div>
+  
+  <div class="card-content">
+    <form [formGroup]="FAQForm" (ngSubmit)="postFAQ()">
+
+      <!-- question Field -->
+      <div class="form-group">
+        <label for="question">Question</label>
+        <input type="text" id="question" formControlName="question" placeholder="question" required>
+        <div class="error-message" *ngIf="FAQForm.get('question')?.hasError('required')">
+          This input is required
+        </div>
+      </div>
+
+      <!--Answer-->
+      <div class="form-group">
+        <label for="answer">Answer</label>
+        <input type="text" id="answer" formControlName="answer" placeholder="answer" required>
+        <div class="error-message" *ngIf="FAQForm.get('answer')?.hasError('required')">
+          This input is required
+        </div>
+      </div>
+
+     
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn">POST FAQ</button>
+
+    </form>
+  </div>
+</div>
+
+<div class="custom-snackbar" *ngIf="showSnackBar" [class.error]="isError">
+  <span>{{ snackBarMessage }}</span>
+  <button type="button" class="close-btn" (click)="showSnackBar = false">&times;</button>
+</div>

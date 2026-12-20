@@ -1,0 +1,86 @@
+<form [formGroup]="searchOrderForm" (ngSubmit)="submitForm()" class="search-form">
+  <div class="search-container">
+    <input type="text" class="search-input" placeholder="Enter TrackingId to search" formControlName="trackingId"/>
+    <button type="submit" class="search-btn" aria-label="Search" [disabled]="searchOrderForm.invalid">
+      <i class="fa-solid fa-search"></i>
+    </button>
+  </div>
+</form>
+
+<div class="receipt-Container">
+ <div class="receipt-card" *ngIf="order" #receiptCard>
+    <!-- Top Status Section -->
+    <div class="receipt-header">
+      <div class="status-badge">
+        <!-- Scalloped Verified Checkmark SVG -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 2L14.39 3.63L17.27 3.41L18.66 5.95L21.2 7.34L20.98 10.22L22.61 12.61L20.98 15L21.2 17.88L18.66 19.27L17.27 21.81L14.39 21.59L12 23.22L9.61 21.59L6.73 21.81L5.34 19.27L2.8 17.88L3.02 15L1.39 12.61L3.02 10.22L2.8 7.34L5.34 5.95L6.73 3.41L9.61 3.63L12 2Z"
+            fill="#43C65E"
+          />
+          <path
+            d="M8.5 12.6L10.8 14.9L15.7 10"
+            stroke="#166534"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <h1 class="receipt-title">Payment successfully</h1>
+      <p class="receipt-subtitle">Thank you! Your wallet is ready.</p>
+    </div>
+
+    <!-- Transaction Details -->
+    <div class="info-group">
+      <div class="info-row">
+        <span class="info-label">TrackingId:</span>
+        <span class="info-value">{{order.trackingId}}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Date and Time:</span>
+        <span class="info-value">{{order.date | date}}</span>
+      </div>
+    </div>
+
+    <!-- Package & Payment Summary -->
+    <div class="info-group">
+      <div class="info-row">
+        <span class="info-label">Name:</span>
+        <span class="info-value">{{order.userName}}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Address:</span>
+        <span class="info-value points">{{order.address}}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Payment Amount:</span>
+        <span class="info-value amount">{{order.amount | currency}}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Status:</span>
+        <span class="info-value amount">{{order.orderStatus}}</span>
+      </div>
+    </div>
+
+    <!-- Payment Method Box -->
+    <div class="payment-box">
+      <div class="payment-box-title">Payment method:</div>
+      <div class="payment-details">
+        <span class="visa-badge">{{ order.payment }}</span>
+        <!-- <span>Visa card <span class="expiry-text">Expiry: 25/28</span></span> -->
+      </div>
+    </div>
+  </div>
+
+  <button
+    *ngIf="order"
+    type="button"
+    class="download-btn"
+    (click)="downloadReceipt()">
+
+    <i class="fa-solid fa-download"></i>
+    Download Receipt
+
+  </button>
+  </div>

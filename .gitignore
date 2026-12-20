@@ -1,0 +1,24 @@
+# Java / Spring Boot (ecomm)
+ecomm/target/
+ecomm/.mvn/
+ecomm/*.log
+
+# Secret keys & local config files
+*.env
+.env*
+ecomm/src/main/resources/application-local.properties
+ecomm/src/main/resources/application-secret.properties
+ecomm/src/main/resources/application-local.yml
+ecomm/src/main/resources/application-secret.yml
+
+# Angular (ecommerence-web)
+ecommerence-web/node_modules/
+ecommerence-web/dist/
+ecommerence-web/.angular/
+
+# IDE & Windows OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+mysql.db

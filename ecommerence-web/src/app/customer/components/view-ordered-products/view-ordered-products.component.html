@@ -1,0 +1,31 @@
+<div class="container">
+  <div class="cart-container" *ngFor="let product of orderedProductDetailsList">
+    <img [src]="product.processedImg" />
+
+    <div class="cart-details">
+      <p>{{ product.name }}</p>
+      <p class="price">{{ product.productPrice | currency }}</p>
+
+      <div class="quantity-controls">
+        <span>{{ product.quantity }}</span>
+      </div>
+
+      <button
+      type="submit"
+      class="submit-btn"
+      [routerLink]="['/customer/review', product.id]"
+    >
+      Give Review
+    </button>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-row">
+      <span class="label">Subtotal</span>
+      <span class="value">{{ totalAmount | currency }}</span>
+    </div>
+
+    <div class="divider"></div>
+  </div>
+</div>

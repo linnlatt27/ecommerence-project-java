@@ -1,0 +1,67 @@
+.navbar-container {
+  background-color: #fff;
+  padding: 15px 24px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 0px 4px rgba(231, 232, 234, 0.5);
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    align-items: center;
+
+    .logo {
+      display: flex;
+
+      .logo-icon {
+        margin: 0 10px;
+      }
+
+      .logo-text {
+        font-size: 1rem;
+      }
+    }
+
+    .navbar-title {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: nowrap;
+      align-items: center;
+      font-size: 0.9rem;
+
+      div {
+        cursor: pointer;
+        white-space: nowrap;
+        &:hover {
+          color: #4949a1;
+        }
+      }
+    }
+
+    .navbar-actions {
+      display: flex;
+      gap: 15px;
+
+      .cart-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        .badge {
+          position: absolute;
+          top: -10px;
+          right: -6px;
+          font-size: 10px;
+          background-color: #4949a1;
+          width: 16px;
+          height: 16px;
+          color:#fff;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}

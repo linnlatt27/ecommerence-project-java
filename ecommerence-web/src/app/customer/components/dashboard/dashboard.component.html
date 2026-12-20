@@ -1,0 +1,81 @@
+
+<div class="content-section">
+
+  <div class="content-text">
+    <span class="new-arrival">NEW ARRIVAL</span>
+
+    <h1>iPhone 16 Pro</h1>
+
+    <h3>More Power. More Possibilities.</h3>
+
+    <p class="description">
+      Discover the latest iPhone with advanced camera,
+      longer battery life and a stunning design.
+    </p>
+
+    <button class="shop-btn">Shop Now →</button>
+  </div>
+
+  <div class="image-section">
+    <img
+      src="../../../../assets/images/iphone16-removebg-preview.png"
+      alt="iPhone 16 Pro"
+      class="product-img"
+    />
+  </div>
+
+</div>
+
+
+<form [formGroup]="searchProductForm" (ngSubmit)="submitForm()" class="search-form">
+  <div class="search-container">
+    <input type="text" class="search-input" placeholder="Enter keyword to search" formControlName="title"/>
+    <button type="submit" class="search-btn" aria-label="Search">
+      <i class="fa-solid fa-search"></i>
+    </button>
+  </div>
+</form>
+
+<div class="featuredContainer" *ngIf="products.length > 0">
+  <div class="featured-card" *ngFor="let product of products">
+ <i
+  [ngClass]="isWishlisted(product.id) ? 'fa-solid fa-heart wishlisted' : 'fa-regular fa-heart'"
+  (click)="addToWishlist(product.id)"
+></i>
+    <div class="featured-image-wrapper">
+      <img [src]="product.processedImg"
+           class="featured-img"
+           [alt]="product.name" />
+    </div>
+
+    <div class="featured-des">
+      <p class="product-name" routerLink="/customer/product/{{product.id}}">{{product.name}}</p>
+      <p class="product-description">{{product.description}}</p>
+      <div class="info-row">
+        <p>Category:</p>
+        <p>{{product.categoryName}}</p>
+      </div>
+    </div>
+
+    <div class="featured-price">
+      <h3>{{product.price }}</h3>
+
+     <div class="btn-container">
+        <button class="add-btn" type="button" aria-label="Add to cart" (click)="addToCart(product.id)">
+        Add to Cart
+      </button>
+     </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="custom-snackbar" *ngIf="showSnackBar" [class.error]="isError">
+  <span>{{ snackBarMessage }}</span>
+  <button type="button" class="close-btn" (click)="showSnackBar = false">&times;</button>
+</div>
+
+<div *ngIf="products.length === 0" class="no-products-container">
+  <i class="fa-solid fa-triangle-exclamation"></i>
+  <p>(Products not found)</p>
+</div>

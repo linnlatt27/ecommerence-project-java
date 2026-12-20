@@ -1,0 +1,68 @@
+.container {
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+
+  th {
+    background-color: #007bff;
+  }
+
+  /*style the arrow inside the select element:*/
+  .action-select:after {
+    position: absolute;
+    content: "";
+    top: 14px;
+    right: 10px;
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-color: #fff transparent transparent transparent;
+  }
+
+  .review-btn {
+    padding: 6px 12px;
+    height: 34px;
+    min-width: 60px;
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #7867f5, #6355d8);
+    color: white;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    box-shadow: 0 5px 12px rgba(99, 85, 216, 0.25);
+    transition: all 0.25s ease;
+  }
+
+  /* Payment Badge */
+  .payment-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &.stripe {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+    }
+
+    &.cod {
+      background-color: #fff8e1;
+      color: #f57f17;
+      border: 1px solid #ffe082;
+    }
+  }
+}

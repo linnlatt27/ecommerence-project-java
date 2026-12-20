@@ -1,0 +1,57 @@
+<main class="dashboard">
+    <header class="dashboard-header">
+      <div class="header-left">
+        <h1>Dashboard</h1>
+        <p class="subtitle">Welcome back! Here's what's happening with your finances today.</p>
+      </div>
+    </header>
+
+    <section class="metrics-grid">
+      <article class="card">
+        <h2 class="card-title">Placed</h2>
+        <p class="card-value">{{data.placed}}</p>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Shipped</h2>
+        <p class="card-value">{{data.shipped}}</p>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Delivered</h2>
+        <p class="card-value">{{data.delivered}}</p>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Current Month</h2>
+        <p class="card-value">{{data.currentMonthOrders}}</p>
+        <p class="card-trend">
+          <span class="positive">Orders</span>
+        </p>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Previous Month</h2>
+        <p class="card-value">{{data.previousMonthOrders}}</p>
+        <p class="card-trend">
+          <span class="negative">Orders</span>
+        </p>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Current Month Earnings</h2>
+        <p class="card-value">{{data.currentMonthEarnings | currency:'USD':true}}</p>
+        <p class="card-trend">
+          <span class="positive">Earnings</span>
+        </p>
+      </article>
+
+       <article class="card">
+         <h2 class="card-title">Previous Month Earnings</h2>
+        <p class="card-value">{{data.previousMonthEarnings | currency:'USD':true}}</p>
+        <p class="card-trend">
+          <span class="positive">Earnings</span>
+        </p>
+      </article>
+    </section>
+</main>
